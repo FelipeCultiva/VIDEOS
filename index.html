@@ -794,7 +794,7 @@
     if (heroTimer) clearTimeout(heroTimer);
     heroTimer = setTimeout(() => {
       triggerBtn.classList.remove('hero-center');
-    }, 5000);
+    }, 2000);
   }
 
   // Arranca la reproducción del video (usado tanto por "Iniciar Video" como por "Ver el Video Ahora")
@@ -1073,7 +1073,7 @@
     let startTime = Date.now();
     let timerInterval = setInterval(() => {
       let elapsed = Math.floor((Date.now() - startTime) / 1000);
-      timerCountdown.innerText = `Descargando paquete optimizado: ${elapsed}s transcurridos`;
+      timerCountdown.innerText = `Descargando... ${elapsed}s transcurridos`;
     }, 1000);
 
     video.src = VIDEO_URL;
