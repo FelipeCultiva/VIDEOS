@@ -132,7 +132,7 @@
       -webkit-backdrop-filter: blur(6px);
     }
 
-    /* Pantalla de precarga */
+    /* Pantalla de precarga e inicio */
     #loaderScreen {
       position: fixed;
       inset: 0;
@@ -147,6 +147,7 @@
       z-index: 50;
       padding: 20px;
       text-align: center;
+      gap: 16px;
     }
 
     #loadingContent {
@@ -163,7 +164,7 @@
       background: #252830;
       border-radius: 8px;
       overflow: hidden;
-      margin: 18px 0;
+      margin: 16px 0;
     }
     .progress-fill {
       width: 0%;
@@ -190,7 +191,7 @@
       box-shadow: 0 0 30px rgba(16, 185, 129, 0.75);
       cursor: pointer;
       animation: pulsePlayBtn 1.5s infinite;
-      min-width: 260px;
+      min-width: 270px;
       touch-action: manipulation;
       user-select: none;
     }
@@ -200,14 +201,46 @@
 
     @keyframes pulsePlayBtn {
       0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.75); }
-      70% { transform: scale(1.06); box-shadow: 0 0 0 20px rgba(16, 185, 129, 0); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 18px rgba(16, 185, 129, 0); }
       100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
+    /* Botón de Registro Rápido disponible desde el segundo 0 */
+    .btn-register-direct {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #ff007f, #7928ca);
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      box-shadow: 0 0 24px rgba(255, 0, 128, 0.6);
+      cursor: pointer;
+      min-width: 270px;
+      touch-action: manipulation;
+      user-select: none;
+      margin-top: 6px;
+      transition: transform 0.15s ease;
+    }
+    .btn-register-direct:active {
+      transform: scale(0.96);
+    }
+
+    .register-hint {
+      font-size: 12px;
+      color: #94a3b8;
+      max-width: 290px;
+      line-height: 1.4;
+    }
+
     /* ==========================================
-       BOTÓN FLOTANTE INTERACTIVO (2 FASES)
-       Fase 1: Protagonista grande al centro (5s)
-       Fase 2: Deslizamiento suave a posición anclada inferior
+       BOTÓN FLOTANTE INTERACTIVO SOBRE EL VIDEO
        ========================================== */
     #triggerBtn {
       position: fixed;
@@ -236,7 +269,6 @@
       animation: pulseBtnDocked 1.5s infinite;
     }
 
-    /* Estado Protagonista al centro de la pantalla */
     #triggerBtn.hero-center {
       top: 50%;
       left: 50%;
@@ -271,7 +303,7 @@
       100% { transform: translate(-50%, 0) scale(1); box-shadow: 0 0 0 0 rgba(255, 0, 128, 0); }
     }
 
-    /* Modal posicionado en la parte superior */
+    /* Modal con z-index 60 para abrir también por encima de #loaderScreen */
     #overlayModal {
       position: fixed;
       top: 10%;
@@ -281,7 +313,7 @@
       max-width: 410px;
       max-height: 82dvh;
       overflow-y: auto;
-      background: rgba(18, 20, 29, 0.96);
+      background: rgba(18, 20, 29, 0.97);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.25);
@@ -289,9 +321,9 @@
       padding: 20px;
       padding-top: 32px;
       color: #fff;
-      z-index: 45;
+      z-index: 60;
       display: none;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.9);
+      box-shadow: 0 12px 45px rgba(0,0,0,0.95);
       text-align: center;
     }
 
@@ -359,6 +391,22 @@
     .btn-action:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+
+    .btn-watch-after {
+      width: 100%;
+      padding: 13px;
+      border-radius: 50px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      margin-top: 14px;
+      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.45);
     }
 
     .mini-progress-bg {
@@ -506,7 +554,7 @@
     }
     .card-perder .emoji-label { color: #f87171; }
 
-    /* Capa de animación gigante del Emoji (2.5 segundos) */
+    /* Capa de animación gigante del Emoji (z-index 100 por encima de todo) */
     #emojiCelebrationLayer {
       position: fixed;
       inset: 0;
@@ -595,23 +643,31 @@
     <div id="giantEmoji">😄</div>
   </div>
 
+  <!-- Pantalla Inicial (Precarga + Botón Iniciar Video + Botón Registro Directo) -->
   <div id="loaderScreen">
     <div id="loadingContent">
       <h3 id="loaderStatus">Preparando video...</h3>
       <div class="progress-bar-bg">
         <div id="progressBar" class="progress-fill"></div>
       </div>
-      <p id="timerCountdown">Descargando paquete optimizado: 0s transcurridos</p>
+      <p id="timerCountdown">Descargando: 0s transcurridos</p>
     </div>
+
     <button id="startPlayBtn" class="btn-play-hero" type="button">
       <span>▶</span>
       <span>Iniciar Video</span>
     </button>
+
+    <button id="directRegisterBtn" class="btn-register-direct" type="button" onclick="abrirModal(true)">
+      <span>📝</span>
+      <span>Registrarme Ahora</span>
+    </button>
+    <p class="register-hint">¿Internet lento o ya conoces la invitación? Regístrate al instante y mira el video después.</p>
   </div>
 
   <video id="interactiveVideo" playsinline webkit-playsinline muted preload="auto"></video>
 
-  <button id="triggerBtn" type="button" onclick="abrirModal()">✨ ¡Registrate Aquí! ✨</button>
+  <button id="triggerBtn" type="button" onclick="abrirModal(false)">✨ ¡Regístrate Aquí! ✨</button>
 
   <div id="overlayModal">
     <button class="close-modal-btn" type="button" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
@@ -675,7 +731,7 @@
     <div id="stepHospedaje" style="display:none;">
       <div style="font-size: 38px; margin-bottom: 4px;">🏨</div>
       <div class="lodging-title">¿Requieres Hospedaje?</div>
-      <div class="lodging-subtitle">Confirma si necesitarás habitación para el evento</div>
+      <div class="lodging-subtitle">Confirma si necesitarás hospedaje después del evento</div>
       <div class="lodging-grid">
         <div class="lodging-card lodging-yes" onclick="confirmarHospedaje('Sí')">
           <div style="font-size: 28px; margin-bottom: 6px;">✅</div>
@@ -693,13 +749,14 @@
 </div>
 
 <script>
-  const VIDEO_URL = "https://www.dropbox.com/scl/fi/z7vuqjalnza5r3smpd29g/2DA-LLAMADA-FIESTA-2026-V.4-ligth.mp4?rlkey=lkw5iewndz36uyz1tmjwi5obu&st=ewwvoewz&raw=1";
-  const API_URL = "https://script.google.com/macros/s/AKfycbxQtiPkf6OLFs2rs5OnpZI_di7ghT7LjDwjMKjMleTWujku3cV_fSvJ31rEte9F_0Rf/exec";
+  const VIDEO_URL = "https://www.dropbox.com/scl/fi/9qd36u397u5alcy21ski0/TERCERA_LLAMADA_2026_final.mp4?rlkey=o420raxc7j3shbfal3hlelyz3&st=1fqblmw6&raw=1";
+  const API_URL = "https://script.google.com/macros/s/AKfycbxQtiPkf6OLFs2rs5OnpZl_di7ghT7LjDwjMKjMIeTWujku3cV_fSvJ31rEte9F_0ReoA/exec";
   const SEGUNDO_APARICION = 5;
 
   const FORMATO_USUARIO_REGEX = /^[A-Z]{4}[0-9]{2}$/;
 
   const video = document.getElementById('interactiveVideo');
+  const loaderScreen = document.getElementById('loaderScreen');
   const triggerBtn = document.getElementById('triggerBtn');
   const modal = document.getElementById('overlayModal');
   const statusBox = document.getElementById('statusBox');
@@ -721,13 +778,15 @@
   let activeRequestId = 0;
   let horizontalForzado = false;
 
-  // Control del botón protagonista (5 segundos al centro y luego regresa abajo)
+  // Control del botón protagonista y modo de apertura
   let heroTimer = null;
   let botonYaMostrado = false;
   let registroCompletado = false;
+  let abiertoDesdeInicio = false;
 
   function mostrarBotonProtagonista() {
     if (modal.style.display === 'block') return;
+    if (loaderScreen.style.display !== 'none') return;
 
     triggerBtn.classList.add('hero-center');
     triggerBtn.style.display = 'block';
@@ -736,6 +795,27 @@
     heroTimer = setTimeout(() => {
       triggerBtn.classList.remove('hero-center');
     }, 5000);
+  }
+
+  // Arranca la reproducción del video (usado tanto por "Iniciar Video" como por "Ver el Video Ahora")
+  function iniciarReproduccionVideo() {
+    if (document.activeElement) document.activeElement.blur();
+    modal.style.display = 'none';
+    loaderScreen.style.display = 'none';
+
+    video.controls = true;
+    video.muted = false;
+
+    video.play().catch(() => {
+      video.muted = true;
+      video.play();
+    });
+
+    // Si ya pasó el segundo de aparición (o ya se registró), asegurar botón disponible
+    if (botonYaMostrado || registroCompletado) {
+      triggerBtn.classList.remove('hero-center');
+      triggerBtn.style.display = 'block';
+    }
   }
 
   // ==========================================
@@ -1026,14 +1106,7 @@
     }
 
     playBtn.onclick = () => {
-      document.getElementById('loaderScreen').style.display = 'none';
-      video.controls = true;
-      video.muted = false;
-
-      video.play().catch(() => {
-        video.muted = true;
-        video.play();
-      });
+      iniciarReproduccionVideo();
     };
   }
 
@@ -1058,11 +1131,14 @@
     }
   });
 
-  function abrirModal() {
+  // Abre el modal tanto desde la pantalla inicial (desdeInicio = true) como desde el video (desdeInicio = false)
+  function abrirModal(desdeInicio = false) {
+    abiertoDesdeInicio = desdeInicio;
     if (heroTimer) clearTimeout(heroTimer);
     triggerBtn.classList.remove('hero-center');
     triggerBtn.style.display = 'none';
     modal.style.display = 'block';
+
     setTimeout(() => {
       if (document.getElementById('stepUsuario').style.display !== 'none') {
         inputUsuario.focus();
@@ -1070,11 +1146,15 @@
     }, 150);
   }
 
+  // Al cerrar con X: si estaba en la pantalla inicial, vuelve a ella; si estaba viendo video, restaura botón flotante
   function cerrarModal() {
     if (document.activeElement) document.activeElement.blur();
     modal.style.display = 'none';
-    triggerBtn.classList.remove('hero-center');
-    triggerBtn.style.display = 'block';
+
+    if (loaderScreen.style.display === 'none') {
+      triggerBtn.classList.remove('hero-center');
+      triggerBtn.style.display = 'block';
+    }
   }
 
   async function validarUsuario() {
@@ -1141,7 +1221,7 @@
       if (reqId !== activeRequestId) return;
       btnContinuar.disabled = false;
       btnContinuar.innerText = "Continuar";
-      mostrarError("No se pudo conectar con Google Sheets. Verifica los permisos de la Web App ('Cualquiera').");
+      mostrarError("No se pudo conectar con Servidor. Verifica los permisos de la Web App ('Cualquiera').");
     };
 
     script.src = `${API_URL}?action=validarUsuario&usuario=${encodeURIComponent(userInput)}&callback=${callbackName}&t=${Date.now()}`;
@@ -1212,8 +1292,16 @@
   function mantenerRespuesta() {
     registroCompletado = true;
     document.getElementById('stepPrevio').style.display = 'none';
+
+    const botonVerVideo = abiertoDesdeInicio
+      ? `<button type="button" class="btn-watch-after" onclick="iniciarReproduccionVideo()">▶ Ver el Video Ahora</button>`
+      : '';
+
     statusBox.className = "status-msg success";
-    statusBox.innerHTML = "¡Perfecto! Conservamos tu confirmación previa.";
+    statusBox.innerHTML = `
+      <div>¡Perfecto! Conservamos tu confirmación previa.</div>
+      ${botonVerVideo}
+    `;
     statusBox.style.display = 'block';
   }
 
@@ -1305,11 +1393,16 @@
           ? `<br><span style="font-size:13px; color:#a7f3d0;">Hospedaje: <strong>${sesion.hospedaje}</strong></span>`
           : '';
 
+        const botonVerVideo = abiertoDesdeInicio
+          ? `<button type="button" class="btn-watch-after" onclick="iniciarReproduccionVideo()">▶ Ver el Video Ahora</button>`
+          : '';
+
         statusBox.className = "status-msg success";
         statusBox.innerHTML = `
           <div class="final-badge-emoji">${emojiSolo}</div>
           <div>${res.mensaje}</div>
           ${detalleHospedaje}
+          ${botonVerVideo}
         `;
         statusBox.style.display = 'block';
       } else {
